@@ -72,3 +72,78 @@ else:
 print()
 print("RISK SCORE:", risk_score)
 print("RISK LEVEL:", risk_level)
+
+# Mission 5:
+# Test multiple emails
+
+emails = [
+    {
+        "name": "EMAIL A",
+        "subject": "Your account will expire today",
+        "body": """
+Your account is scheduled for suspension.
+Click here to verify your account immediately.
+"""
+    },
+    {
+        "name": "EMAIL B",
+        "subject": "ITE 403 Week 5 Submission",
+        "body": """
+Hi Alvin,
+
+I'm checking the submissions for ITE 403.
+Your Week 5 activity appears to be missing.
+Please review your submission before 3 PM.
+
+Thank you,
+Dr. Santos
+"""
+    },
+    {
+        "name": "EMAIL C",
+        "subject": "Congratulations! You Won!",
+        "body": """
+You have won ₱50,000.
+Send your account information to claim your prize.
+"""
+    }
+]
+
+print()
+print("=" * 40)
+print("MULTIPLE EMAIL ANALYSIS")
+print("=" * 40)
+
+for email in emails:
+
+    email_text = (email["subject"] + " " + email["body"]).lower()
+
+    found_indicators = []
+
+    for word in suspicious_words:
+        if word in email_text:
+            found_indicators.append(word)
+
+    risk_score = len(found_indicators)
+
+    if risk_score >= 4:
+        risk_level = "HIGH"
+    elif risk_score >= 2:
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "LOW"
+
+    print()
+    print(email["name"])
+    print("Subject:", email["subject"])
+
+    print("Suspicious Indicators:")
+
+    if found_indicators:
+        for word in found_indicators:
+            print("[!]", word)
+    else:
+        print("None")
+
+    print("Risk Score:", risk_score)
+    print("Risk Level:", risk_level)
