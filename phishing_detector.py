@@ -33,9 +33,9 @@ print()
 print(email_body)
 
 
-# ------------------------------------
-# MISSION 3 - DETECT SUSPICIOUS WORDS
-# ------------------------------------
+
+# MISSION 3:
+# DETECT SUSPICIOUS WORDS
 
 suspicious_words = [
     "urgent",
@@ -47,34 +47,28 @@ suspicious_words = [
 ]
 
 email_text = (subject + " " + email_body).lower()
-
 found_indicators = []
 
-for word  in suspicious_words:
+print()
+print("SUSPICIOUS INDICATORS")
+
+for word in suspicious_words:
     if word in email_text:
         found_indicators.append(word)
+        print("[!]", word)
+  
+# Mission 4:
+# Build a risk score 
         
 risk_score = len(found_indicators)
 
-if risk_score >= 5:
+if risk_score >= 4:
     risk_level = "HIGH"
-elif risk_score >= 3:
+elif risk_score >= 2:
     risk_level = "MEDIUM"
 else:
     risk_level = "LOW"
 
-if risk_level == "HIGH":
-    recommendation = "Do not click links or provide your password. Report the email."
-elif risk_level == "MEDIUM":
-    recommendation = "Be careful and verify the sender."
-else:
-    recommendation = "No major warning signs found. Stay cautious."
-
-print("\nSUSPICIOUS INDICATORS")
-
-for word in found_indicators:
-    print("[!]", word)
-
-print("\nRisk Score:", risk_score)
-print("Risk Level:", risk_level)
-print("Recommendation:", recommendation)
+print()
+print("RISK SCORE:", risk_score)
+print("RISK LEVEL:", risk_level)
