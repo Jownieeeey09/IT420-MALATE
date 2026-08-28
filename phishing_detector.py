@@ -147,3 +147,61 @@ for email in emails:
 
     print("Risk Score:", risk_score)
     print("Risk Level:", risk_level)
+    
+
+
+# Mission 6:
+# Spear-phishing analysis
+
+targeted_email = {
+    "sender": "maria.santos@university-example.edu",
+    "subject": "ITE 403 - Missing Activity",
+    "body": """
+Hi Alvin,
+
+I'm checking the submissions for our ITE 403 class.
+
+Your Week 5 activity appears to be missing from the submission list.
+
+Please review your submission here:
+
+[LINK]
+
+I need to finalize the grades today.
+
+Thank you,
+Dr. Maria Santos
+"""
+}
+
+spear_indicators = []
+
+email_text = (
+    targeted_email["sender"] + " " +
+    targeted_email["subject"] + " " +
+    targeted_email["body"]
+).lower()
+
+if "alvin" in email_text:
+    spear_indicators.append("Specific victim name")
+
+if "ite 403" in email_text and "week 5" in email_text:
+    spear_indicators.append("Specific course and activity")
+
+print()
+print("=" * 40)
+print("SPEAR-PHISHING ANALYSIS")
+print("=" * 40)
+
+print()
+print("Sender:", targeted_email["sender"])
+print("Subject:", targeted_email["subject"])
+
+print()
+print("SPEAR-PHISHING INDICATORS")
+
+for indicator in spear_indicators:
+    print("[!]", indicator)
+
+print()
+print("Total Indicators:", len(spear_indicators))
